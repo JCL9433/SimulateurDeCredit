@@ -1,11 +1,27 @@
 <!DOCTYPE html>
+<!--
+  Page principale du simulateur d'emprunt immobilier.
+
+  Structure du document :
+  1. <head> : métadonnées, référencement, styles et bibliothèques
+  2. En-tête : titre et règle HCSF expliquée
+  3. Paramètres : curseurs de revenu, taux, assurance et durée
+  4. Résultats : indicateurs financiers et graphique
+  5. Pied de page : avertissement, crédits et liens
+
+  Les identifiants HTML sont utilisés par app.js pour lire les valeurs
+  des curseurs et mettre à jour les résultats sans recharger la page.
+-->
 <html lang="fr">
 <head>
+  <!-- Encodage UTF-8 et adaptation de la page aux écrans mobiles. -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Simulateur de capacité d'emprunt immobilier selon la règle HCSF de 35 % d'endettement. Calcul de mensualité et capacité d'emprunt.">
   <title>Simulateur de la Capacité d'Emprunt avec la Norme HCSF 35 %</title>
 
+  <!-- Métadonnées techniques : indexation, auteur, couleur du navigateur
+       et adresse canonique pour éviter les pages dupliquées. -->
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="author" content="JCL9433">
   <meta name="theme-color" content="#1e3a8a">
@@ -33,6 +49,8 @@
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   
+  <!-- Données structurées visibles par les moteurs de recherche :
+       elles décrivent cette page comme une application financière gratuite. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -53,24 +71,36 @@
     }
   }
   </script>
+
+  <!-- styles.css contient la présentation ; Chart.js dessine le graphique
+       du capital restant dû à partir des données produites par app.js. -->
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js" defer></script>
 </head>
 <body>
 
+<!-- Le conteneur central limite la largeur du contenu et ajoute les
+     marges nécessaires sur les écrans étroits. -->
 <div class="container">
+  <!-- 2. En-tête de la simulation. -->
   <header>
     <h1>Simulateur d'Emprunt Immobilier</h1>
     <p>Capacité maximale d'emprunt selon la décision du <a href="https://www.economie.gouv.fr/hcsf/mesures/mesure-relative-loctroi-de-credits-immobiliers" target="_blank" rel="noopener noreferrer">Haut Conseil de Stabilité Financière</a> (HCSF)&nbsp;: endettement maximum de 35&nbsp;% du revenu</p>
   </header>
 
   <main>
+    <!-- Cette grille affiche les paramètres et les résultats côte à côte
+         sur grand écran, puis les empile sur petit écran grâce au CSS. -->
     <div class="layout-grid" role="region">
+      <!-- 3. Carte des paramètres. Chaque curseur possède une valeur
+           affichée séparément et une plage numérique définie en HTML. -->
       <section class="card" aria-labelledby="parametres-title">
         <h2 id="parametres-title" class="card-title">Paramètres</h2>     
 
       <div class="control-group">
         <div class="control-header">
+          <!-- <details>/<summary> crée une infobulle sans JavaScript :
+               l'utilisateur peut ouvrir ou fermer l'explication. -->
           <details class="tooltip-container">
             <summary id="lbl-revenu">Revenu annuel net <span class="help-icon">ⓘ</span></summary>
             <span class="tooltip-box">Il s'agit du revenu net avant impôt de l'emprunteur, minoré des revenus exceptionnels.</span>
@@ -122,6 +152,8 @@
       </div>
       </section>
 
+      <!-- 4. Carte des résultats. aria-live permet aux technologies
+           d'assistance d'annoncer les valeurs mises à jour. -->
       <section class="card" aria-labelledby="resultats-title">
         <h2 id="resultats-title" class="card-title visually-hidden">Résultats</h2>
         <div class="metrics-summary">
@@ -140,12 +172,16 @@
         </div>
 
         <div class="chart-container">
+          <!-- Chart.js remplace le contenu du canvas à partir des données
+               calculées dans app.js. aria-label décrit le graphique. -->
           <canvas id="amortizationChart" role="img" aria-label="Graphique du montant restant dû pour chaque année"></canvas>
         </div>
       </section>
     </div>
   </main>
 
+  <!-- 5. Pied de page : information indicative et références externes.
+       rel="noopener noreferrer" sécurise les liens ouverts dans un nouvel onglet. -->
   <footer>
     <p>Simulation à but indicatif. Version du <strong>18/12/2026</strong>.</p>
 
@@ -181,6 +217,8 @@
 <script src="app.js" defer></script>
 
 <script>
+  // Fermer les infobulles ouvertes lorsque l'utilisateur clique ailleurs
+  // sur la page.
   document.addEventListener('click', (e) => {
     document.querySelectorAll('.tooltip-container[open]').forEach((el) => {
       if (!el.contains(e.target)) {
