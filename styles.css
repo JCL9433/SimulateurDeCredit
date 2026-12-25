@@ -1,3 +1,17 @@
+/* =========================================================
+   Feuille de styles du simulateur d'emprunt immobilier
+
+   Organisation :
+   1. Variables de thème et réinitialisation
+   2. Structure générale de la page
+   3. Grille, cartes et contrôles
+   4. Résultats et graphique
+   5. Pied de page
+   6. Utilitaires et infobulles
+   ========================================================= */
+
+/* 1. Variables de thème : modifier ces valeurs permet de changer
+   les couleurs principales sans toucher à chaque règle. */
 :root {
   --primary: #1e3a8a;
   --primary-light: #3b82f6;
@@ -10,6 +24,8 @@
   --radius: 12px;
 }
 
+/* Réinitialisation légère : toutes les boîtes utilisent le même
+   modèle de dimensionnement, avec marges et espacements à 0 par défaut. */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -17,19 +33,21 @@
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
+/* 2. Structure générale : fond, couleur du texte et centrage vertical
+   des blocs principaux. */
 body {
   background-color: var(--bg);
   color: var(--text-main);
-  /* retirer le padding horizontal du body pour un centrage plus propre */
+  /* La largeur horizontale reste libre pour conserver un contenu centré. */
   padding: 24px 0;
   line-height: 1.5;
 }
 
 .container {
-  /* un peu plus large sur les grands écrans pour mieux occuper l'espace */
+  /* Cette largeur limite évite les lignes trop longues sur grand écran. */
   max-width: 1100px;
   margin: 0 auto;
-  /* garde un padding intérieur pour petits écrans / edge gutters */
+  /* La marge intérieure protège le contenu sur les petits écrans. */
   padding: 0 16px;
 }
 
@@ -50,6 +68,8 @@ header p {
   font-size: 0.95rem;
 }
 
+/* 3. Mise en page des cartes : une colonne sur mobile, deux colonnes
+   seulement lorsque l'écran dispose de suffisamment d'espace. */
 .layout-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -58,7 +78,7 @@ header p {
 
 @media (min-width: 860px) {
   .layout-grid {
-    /* première colonne fixe, seconde colonne flexible mais avec minmax pour meilleure distribution */
+    /* 380 px pour les paramètres ; le reste pour les résultats. */
     grid-template-columns: 380px minmax(420px, 1fr);
     gap: 32px;
   }
@@ -72,6 +92,7 @@ header p {
   border: 1px solid var(--border);
 }
 
+/* Bloc regroupant un curseur et sa valeur affichée. */
 .control-group {
   margin-bottom: 24px;
 }
@@ -110,6 +131,7 @@ input[type=range] {
   cursor: pointer;
 }
 
+/* Encadré explicatif situé sous les paramètres. */
 .info-box {
   margin-top: 24px;
   padding: 14px;
@@ -128,6 +150,8 @@ input[type=range] {
   line-height: 1.45;
 }
 
+/* 4. Zone des résultats : les cartes utilisent toutes la largeur
+   disponible et passent automatiquement à plusieurs colonnes. */
 .metrics-summary {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -165,17 +189,18 @@ input[type=range] {
 
 .chart-container {
   position: relative;
-  /* utiliser un ratio fixe pour obtenir une forme rectangulaire horizontale (largeur = 2 * hauteur) */
+  /* Un ratio 2:1 garde le graphique horizontalement lisible. */
   width: 100%;
   aspect-ratio: 2 / 1;
-  /* centrer le contenu (canvas) horizontalement */
+  /* Le canvas est centré dans l'espace réservé. */
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
 }
 
-/* s'assurer que le canvas occupe tout l'espace du conteneur et que Chart.js peut redimensionner correctement */
+/* Le canvas occupe tout son conteneur afin que Chart.js puisse
+   calculer correctement ses dimensions lorsqu'elles changent. */
 #amortizationChart,
 .chart-container canvas {
   width: 100%;
@@ -185,6 +210,7 @@ input[type=range] {
   margin: 0 auto;
 }
 
+/* 5. Pied de page et liens d'information. */
 footer {
   margin-top: 28px;
   text-align: center;
@@ -265,13 +291,17 @@ footer a:hover {
   }
 }
 
+/* L'écoute de cette préférence système désactive l'animation
+   pour les personnes qui ont demandé moins de mouvements. */
 @media (prefers-reduced-motion: reduce) {
   .footer-link {
     transition: none;
   }
 }
 
-/* utilities and small components used by the cleaned HTML */
+/* 6. Utilitaires d'accessibilité et petits composants réutilisables. */
+
+/* Titre des cartes. */
 .card-title {
   font-size: 1.15rem;
   margin-bottom: 20px;
@@ -279,13 +309,15 @@ footer a:hover {
   font-weight: 600;
 }
 
+/* Texte destiné aux lecteurs d'écran uniquement :
+   il reste hors de l'affichage tout en conservant sa place dans le DOM. */
 .visually-hidden {
   position: absolute !important;
   width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-
-/* Conteneur aligné avec le texte */
+/* Infobulle accessible construite avec l'élément <details>.
+   Le conteneur sert de point d'ancrage à la bulle positionnée en absolu. */
 .tooltip-container {
   display: inline-block;
   position: relative;
